@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-meibo-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiMeibo",
+  "ontologySha256": "accefb6bb57d4d254650f79db588f57551f45b0371060577ccb209df97f2793c",
+  "ontologyMetadataSha256": "122e326f7300a7db2fe9ae82019630b4151063e4a3d16c647732cd0093d9f3b3",
+  "sdkTreeSha256": "c587419fa7d2fd30dd92ae8e9414a55090af94dfe55cd75c7f8460c2e62113d6",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e8e17d61be6ee3daf3d686a54c69cf5eaf9970247d209ef791cbe42cdaa4e1ab"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d03d83041df946aa7f69aa917d57e03ed87d9680bf392d6810639389e5dd3f23"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "5103808f58bd40a22eb0852161a615ba393aa65f8d5726ea77c35acf8e3c8f8f"
+    },
+    {
+      "path": "sdk/ontology/actions/generateCoverageReport.ts",
+      "sha256": "cb19935f8bf71c788592b0ef3b71bec5f235b9b6ad1fc12a29bf54f85dd031f1"
+    },
+    {
+      "path": "sdk/ontology/actions/logDirectoryAudit.ts",
+      "sha256": "5c5d5b1cee493b8a4edc8abc9701e166a5c842de23f9d68b06d90e72c49a5957"
+    },
+    {
+      "path": "sdk/ontology/actions/registerVerificationWindow.ts",
+      "sha256": "26f93119672d7aec4fc2afa528e95bc1cc79d65cb464c23e3b4cf45c5ace328b"
+    },
+    {
+      "path": "sdk/ontology/actions/transitionPostState.ts",
+      "sha256": "7fca741e59d71f956ce925163ef686aaae31d5a6eba277cba93db4b123fcd7f6"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyInstitutionEntry.ts",
+      "sha256": "e2544cf4ce32b39a8e2b8b573f768935d64b5b6a650cb5e5b78fe23d31870191"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "4af133aade1731c8b6682772e0a5666fa18e54614de41086edd87eae6afb7a3c"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "2d72da8bc69eca6d4298724d601b0e2d8defd044b52b515abdae622f3cd40aea"
+    },
+    {
+      "path": "sdk/ontology/objects/CoverageReport.ts",
+      "sha256": "d4d080f4f9df6b9a450e3cef568519826ef01ae5231014c8cead21ee603c2984"
+    },
+    {
+      "path": "sdk/ontology/objects/DirectoryAuditLog.ts",
+      "sha256": "de26b77ed76b01e494380a401249d0d89c0c136c1654bc4b2282170d59f48836"
+    },
+    {
+      "path": "sdk/ontology/objects/InstitutionRegistryEntry.ts",
+      "sha256": "d1b6635b74eb957114b1dbde0ab60d03fd61c2cee18c0994b9bcfda2ed29db3d"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionProfile.ts",
+      "sha256": "8b7a4206e09a09195d13753d04f38f6c02345db061d6e43765040222ba4c6729"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPostRecord.ts",
+      "sha256": "81ba22637dda5faf8c88eaa28d2f7d3cf8391e391ff2ba3d6a3fd73c1d9fe3bc"
+    },
+    {
+      "path": "sdk/ontology/objects/VerificationWindow.ts",
+      "sha256": "a49190c80a4e6a04f3ff897b28b5b4432ad9a55b761f442d0e7828d4e693b9da"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
