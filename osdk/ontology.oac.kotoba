@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-meibo")
   (:iri-base "https://itonami.cloud/ns/meibo-verified-registry#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :meibo-verified-registry/InstitutionRegistryEntry
     (:extends [:kotoba/Resource])
-    (:implements [:meibo-verified-registry/DomainGovernedArtifact])
-    (:primary-key :meibo-verified-registry/entryId)
-    (:required [:meibo-verified-registry/entryId :meibo-verified-registry/institutionName :meibo-verified-registry/institutionType :meibo-verified-registry/jurisdictionCode :meibo-verified-registry/officialUrl :meibo-verified-registry/verificationStatus :meibo-verified-registry/lastVerifiedAt :meibo-verified-registry/jurisdictionId])
-    (:invariant "No property in any objectType may contain personally identifiable information about individual practitioners; all references must resolve to")
-    (:meaning "Enforces that only institution-level links are stored, never individual lawyer, judge, or officer records (G1 constraint)."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :meibo-verified-registry/entityId)
+    (:required [:meibo-verified-registry/entityId :meibo-verified-registry/institutionName :meibo-verified-registry/jurisdictionCode :meibo-verified-registry/institutionType :meibo-verified-registry/officialWindowUrl :meibo-verified-registry/verificationStatus :meibo-verified-registry/lastVerifiedAt])
+    (:invariant "institutionType must be one of [bar-association, court, judicial-scrivener, administrative-scrivener]; officialWindowUrl must be non-empty a")
+    (:meaning "Enforces that no individual person's record exists in the directory — only institution-level entries with official public windows are permit"))
 
   (class :meibo-verified-registry/VerificationWindow
     (:extends [:kotoba/Resource])
-    (:implements [:meibo-verified-registry/DomainGovernedArtifact])
-    (:primary-key :meibo-verified-registry/windowId)
-    (:required [:meibo-verified-registry/windowId :meibo-verified-registry/claimCategory :meibo-verified-registry/jurisdictionCode :meibo-verified-registry/publishedNumber :meibo-verified-registry/windowDescription :meibo-verified-registry/isPublishedByInstitution :meibo-verified-registry/verificationStatus :meibo-verified-registry/jurisdictionId])
-    (:invariant "isPublishedByInstitution must always be true for any VerificationWindow; a window cannot exist without institutional provenance.")
-    (:meaning "Guarantees that every verification window is sourced from the institution's own published channels, not third-party or impersonation sources"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :meibo-verified-registry/entityId)
+    (:required [:meibo-verified-registry/entityId :meibo-verified-registry/claimCategory :meibo-verified-registry/jurisdictionCode :meibo-verified-registry/publishedNumber :meibo-verified-registry/windowDescription :meibo-verified-registry/verificationVerdict :meibo-verified-registry/isActive])
+    (:invariant "isActive must be true AND (now - lastVerifiedAt) must be within 90 days for any window returned by lookup queries.")
+    (:meaning "Guarantees that only actively verified windows with recent verification timestamps are available for lookup."))
 
   (class :meibo-verified-registry/JurisdictionProfile
     (:extends [:kotoba/Resource])
-    (:implements [:meibo-verified-registry/DomainGovernedArtifact])
-    (:primary-key :meibo-verified-registry/jurisdictionId)
-    (:required [:meibo-verified-registry/jurisdictionId :meibo-verified-registry/jurisdictionName :meibo-verified-registry/nativeName :meibo-verified-registry/entryCount :meibo-verified-registry/windowCount :meibo-verified-registry/isActive :meibo-verified-registry/reportId])
-    (:invariant "A JurisdictionProfile with isActive=true must have at least one InstitutionRegistryEntry and, if jurisdictionCode='jp', at least one Verific")
-    (:meaning "Tracks and enforces minimum coverage expectations per jurisdiction across both the legal-directory and verification-window registries."))
-
-  (class :meibo-verified-registry/CoverageReport
-    (:extends [:kotoba/Resource])
-    (:implements [:meibo-verified-registry/DomainGovernedArtifact])
-    (:primary-key :meibo-verified-registry/reportId)
-    (:required [:meibo-verified-registry/reportId :meibo-verified-registry/generatedAt :meibo-verified-registry/totalEntries :meibo-verified-registry/totalWindows :meibo-verified-registry/verifiedEntryRatio :meibo-verified-registry/jurisdictionsCovered :meibo-verified-registry/hasGaps])
-    (:invariant "DirectoryAuditLog entries are never updated or deleted after creation; occurredAt is monotonically non-decreasing per targetEntryId.")
-    (:meaning "Ensures the DirectoryAuditLog is append-only and tamper-evident, providing a reliable history of all directory modifications."))
-
-  (class :meibo-verified-registry/SocialPostRecord
-    (:extends [:kotoba/Resource])
-    (:implements [:meibo-verified-registry/DomainGovernedArtifact])
-    (:primary-key :meibo-verified-registry/postId)
-    (:required [:meibo-verified-registry/postId :meibo-verified-registry/platform :meibo-verified-registry/contentHash :meibo-verified-registry/currentState :meibo-verified-registry/relatedEntryId :meibo-verified-registry/publishedAt :meibo-verified-registry/entryId])
-    (:invariant "A SocialPostRecord's currentState must only transition along edges defined in the state machine; publishedAt is set only when currentState t")
-    (:meaning "Manages the lifecycle of SocialPostRecord entries through a defined state machine with validated transitions."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :meibo-verified-registry/entityId)
+    (:required [:meibo-verified-registry/entityId :meibo-verified-registry/jurisdictionCode :meibo-verified-registry/jurisdictionName :meibo-verified-registry/legalSystemType :meibo-verified-registry/entryCount :meibo-verified-registry/coverageRatio :meibo-verified-registry/isActive])
+    (:invariant "auditTimestamp must equal the creation timestamp; no update action may modify any property of an existing DirectoryAuditLog record.")
+    (:meaning "Ensures that directory audit logs are append-only and cannot be modified after creation."))
 
   (class :meibo-verified-registry/DirectoryAuditLog
     (:extends [:kotoba/Resource])
-    (:implements [:meibo-verified-registry/DomainGovernedArtifact])
-    (:primary-key :meibo-verified-registry/auditId)
-    (:required [:meibo-verified-registry/auditId :meibo-verified-registry/actionType :meibo-verified-registry/targetEntryId :meibo-verified-registry/previousValue :meibo-verified-registry/newValue :meibo-verified-registry/occurredAt :meibo-verified-registry/isG1Compliant :meibo-verified-registry/entryId])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :meibo-verified-registry/entityId)
+    (:required [:meibo-verified-registry/entityId :meibo-verified-registry/targetEntryId :meibo-verified-registry/auditAction :meibo-verified-registry/auditResult :meibo-verified-registry/auditTimestamp :meibo-verified-registry/responseStatusCode :meibo-verified-registry/digestMatch])
+    (:invariant "entryCount must equal the count of InstitutionRegistryEntry objects linked via jurisdictionHasEntries; coverageRatio must equal verifiedEntr")
+    (:meaning "Maintains consistency between jurisdiction profiles and their constituent institution entries."))
+
+  (class :meibo-verified-registry/CoverageReport
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :meibo-verified-registry/entityId)
+    (:required [:meibo-verified-registry/entityId :meibo-verified-registry/reportTimestamp :meibo-verified-registry/totalEntries :meibo-verified-registry/verifiedEntries :meibo-verified-registry/coveragePercentage :meibo-verified-registry/jurisdictionsCovered])
+    (:invariant "Valid transitions are: draft→published, published→archived, published→flagged, flagged→archived. No other transitions are permitted.")
+    (:meaning "Enforces the social post state machine defined in cells/social_post/state_machine.cljk."))
+
+  (class :meibo-verified-registry/SocialPostRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :meibo-verified-registry/entityId)
+    (:required [:meibo-verified-registry/entityId :meibo-verified-registry/postContent :meibo-verified-registry/platform :meibo-verified-registry/claimCategory :meibo-verified-registry/postedAt :meibo-verified-registry/crossReferenced :meibo-verified-registry/postState])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An immutable audit trail recording verification checks, URL changes, and data modifications to the legal directory."))
+    (:meaning "A record of social media posts related to impersonation claims, used to track public warnings and cross-reference with verification windows."))
 
   (relation :meibo-verified-registry/jurisdictionHasEntries
     (:from :meibo-verified-registry/JurisdictionProfile)
     (:to :meibo-verified-registry/InstitutionRegistryEntry)
-    (:foreign-key :meibo-verified-registry/jurisdictionId))
+    (:foreign-key :meibo-verified-registry/entityId))
 
-  (relation :meibo-verified-registry/jurisdictionHasWindows
-    (:from :meibo-verified-registry/JurisdictionProfile)
-    (:to :meibo-verified-registry/VerificationWindow)
-    (:foreign-key :meibo-verified-registry/jurisdictionId))
-
-  (relation :meibo-verified-registry/entryReferencedByPost
-    (:from :meibo-verified-registry/InstitutionRegistryEntry)
-    (:to :meibo-verified-registry/SocialPostRecord)
-    (:foreign-key :meibo-verified-registry/entryId))
-
-  (relation :meibo-verified-registry/entryAuditedByLog
+  (relation :meibo-verified-registry/entryHasAuditTrail
     (:from :meibo-verified-registry/InstitutionRegistryEntry)
     (:to :meibo-verified-registry/DirectoryAuditLog)
-    (:foreign-key :meibo-verified-registry/entryId))
+    (:foreign-key :meibo-verified-registry/entityId))
+
+  (relation :meibo-verified-registry/claimCategoryMatchesWindow
+    (:from :meibo-verified-registry/VerificationWindow)
+    (:to :meibo-verified-registry/SocialPostRecord)
+    (:foreign-key :meibo-verified-registry/entityId))
 
   (relation :meibo-verified-registry/reportCoversJurisdiction
     (:from :meibo-verified-registry/CoverageReport)
     (:to :meibo-verified-registry/JurisdictionProfile)
-    (:foreign-key :meibo-verified-registry/reportId))
+    (:foreign-key :meibo-verified-registry/entityId))
 
-  (action :meibo-verified-registry/verify-institution-entry
-    (:target :meibo-verified-registry/InstitutionRegistryEntry)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Performs a live web fetch against the entry's officialUrl to confirm the institution portal is reachable and sets verificationStatus and lastVerifiedAt accordingly."))
+  (relation :meibo-verified-registry/windowReferencesEntry
+    (:from :meibo-verified-registry/VerificationWindow)
+    (:to :meibo-verified-registry/InstitutionRegistryEntry)
+    (:foreign-key :meibo-verified-registry/entityId))
+
+  (cross-relation :meibo-verified-registry/meiboVerifiedRegistryToRepositoryAnchor
+    (:from :meibo-verified-registry/InstitutionRegistryEntry)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :meibo-verified-registry/repositoryAnchorId))
+
+  (cross-relation :meibo-verified-registry/meiboVerifiedRegistryToCanonicalParent
+    (:from :meibo-verified-registry/InstitutionRegistryEntry)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :meibo-verified-registry/canonicalTargetId))
 
   (action :meibo-verified-registry/register-verification-window
     (:target :meibo-verified-registry/VerificationWindow)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new verification window record for a given claim category and jurisdiction, requiring confirmation that the published number originates from the institution itself."))
+    (:meaning "Creates or updates a verification window entry with published contact information for a specific claim category, validating the URL existence before activation."))
 
-  (action :meibo-verified-registry/generate-coverage-report
-    (:target :meibo-verified-registry/CoverageReport)
+  (action :meibo-verified-registry/verify-institution-entry
+    (:target :meibo-verified-registry/InstitutionRegistryEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Aggregates all InstitutionRegistryEntry and VerificationWindow records across jurisdictions to produce a point-in-time coverage report with gap analysis."))
-
-  (action :meibo-verified-registry/transition-post-state
-    (:target :meibo-verified-registry/SocialPostRecord)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Advances a SocialPostRecord through its state machine (draft → published → archived) with validation of allowed transitions."))
+    (:meaning "Performs a live URL existence check against the official window URL, updating verification status and lastVerifiedAt timestamp, and computing the validation digest."))
 
   (action :meibo-verified-registry/log-directory-audit
     (:target :meibo-verified-registry/DirectoryAuditLog)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Appends an immutable audit record capturing a change to an InstitutionRegistryEntry, enforcing G1 compliance (no individual-level data)."))
+    (:meaning "Appends an immutable audit record to the directory audit trail, capturing the outcome of a verification or content check operation."))
+
+  (action :meibo-verified-registry/generate-coverage-report
+    (:target :meibo-verified-registry/CoverageReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Computes a comprehensive coverage report across all jurisdictions, aggregating verification rates, entry counts, and gap analysis from current registry state."))
+
+  (action :meibo-verified-registry/transition-post-state
+    (:target :meibo-verified-registry/SocialPostRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances a social post record through its state machine (draft → published → archived/flagged), enforcing valid state transitions and recording the transition timestamp."))
 
 )

@@ -11,16 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace logDirectoryAudit {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actionType: {
-      displayName: 'ActionType';
+    auditAction: {
+      displayName: 'AuditAction';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    auditId: {
-      displayName: 'AuditId';
+    auditResult: {
+      displayName: 'AuditResult';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    auditTimestamp: {
+      displayName: 'AuditTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -29,16 +41,22 @@ export namespace logDirectoryAudit {
       nullable: false;
       type: 'timestamp';
     };
+    digestMatch: {
+      displayName: 'DigestMatch';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    entryId: {
-      displayName: 'EntryId';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     executionMode: {
@@ -53,29 +71,23 @@ export namespace logDirectoryAudit {
       nullable: false;
       type: 'string';
     };
-    isG1Compliant: {
-      displayName: 'IsG1Compliant';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    newValue: {
-      displayName: 'NewValue';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    occurredAt: {
-      displayName: 'OccurredAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    previousValue: {
-      displayName: 'PreviousValue';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
+    };
+    responseStatusCode: {
+      displayName: 'ResponseStatusCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     targetEntryId: {
       displayName: 'TargetEntryId';
@@ -98,30 +110,34 @@ export namespace logDirectoryAudit {
   };
 
   /**
-   * Appends an immutable audit record capturing a change to an InstitutionRegistryEntry, enforcing G1 compliance (no individual-level data).
+   * Appends an immutable audit record to the directory audit trail, capturing the outcome of a verification or content check operation.
    */
   export interface Params {
-    readonly actionType: ActionParam.PrimitiveType<'string'>;
+    readonly auditAction: ActionParam.PrimitiveType<'string'>;
 
-    readonly auditId: ActionParam.PrimitiveType<'string'>;
+    readonly auditResult: ActionParam.PrimitiveType<'string'>;
+
+    readonly auditTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly digestMatch?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entryId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isG1Compliant?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly newValue?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly occurredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly previousValue: ActionParam.PrimitiveType<'string'>;
+    readonly responseStatusCode?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly targetEntryId: ActionParam.PrimitiveType<'string'>;
 
@@ -133,7 +149,7 @@ export namespace logDirectoryAudit {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Appends an immutable audit record capturing a change to an InstitutionRegistryEntry, enforcing G1 compliance (no individual-level data).
+     * Appends an immutable audit record to the directory audit trail, capturing the outcome of a verification or content check operation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: logDirectoryAudit.Params,
@@ -148,23 +164,25 @@ export namespace logDirectoryAudit {
 }
 
 /**
- * Appends an immutable audit record capturing a change to an InstitutionRegistryEntry, enforcing G1 compliance (no individual-level data).
+ * Appends an immutable audit record to the directory audit trail, capturing the outcome of a verification or content check operation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} actionType
- * @param {ActionParam.PrimitiveType<"string">} auditId
+ * @param {ActionParam.PrimitiveType<"string">} auditAction
+ * @param {ActionParam.PrimitiveType<"string">} auditResult
+ * @param {ActionParam.PrimitiveType<"timestamp">} [auditTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [digestMatch]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [entryId]
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isG1Compliant]
- * @param {ActionParam.PrimitiveType<"string">} [newValue]
- * @param {ActionParam.PrimitiveType<"timestamp">} [occurredAt]
- * @param {ActionParam.PrimitiveType<"string">} previousValue
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [responseStatusCode]
  * @param {ActionParam.PrimitiveType<"string">} targetEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -172,7 +190,7 @@ export namespace logDirectoryAudit {
 export interface logDirectoryAudit extends ActionDefinition<logDirectoryAudit.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'logDirectoryAudit';
-    description: 'Appends an immutable audit record capturing a change to an InstitutionRegistryEntry, enforcing G1 compliance (no individual-level data).';
+    description: 'Appends an immutable audit record to the directory audit trail, capturing the outcome of a verification or content check operation.';
     displayName: 'Log Directory Audit';
     modifiedEntities: {
       DirectoryAuditLog: {

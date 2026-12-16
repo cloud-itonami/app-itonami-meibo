@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InstitutionRegistryEntry } from './InstitutionRegistryEntry.js';
+import type { VerificationWindow } from './VerificationWindow.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +17,40 @@ import type {
 
 export namespace SocialPostRecord {
   export type PropertyKeys =
-    | 'contentHash'
+    | 'canonicalTargetId'
+    | 'claimCategory'
     | 'createdAt'
-    | 'currentState'
+    | 'crossReferenced'
     | 'egressPermitted'
-    | 'entryId'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'platform'
-    | 'postId'
-    | 'publishedAt'
-    | 'relatedEntryId'
+    | 'postContent'
+    | 'postedAt'
+    | 'postState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly referencedEntry: $SingleLinkAccessor<InstitutionRegistryEntry>;
+    readonly matchedWindow: $SingleLinkAccessor<VerificationWindow>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ContentHash'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contentHash: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClaimCategory'
+     */
+    readonly claimCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,9 +60,9 @@ export namespace SocialPostRecord {
     /**
      *   property status: active
      *
-     *   display name: 'CurrentState'
+     *   display name: 'CrossReferenced'
      */
-    readonly currentState: $PropType['string'] | undefined;
+    readonly crossReferenced: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -63,9 +72,9 @@ export namespace SocialPostRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
+     *   display name: 'EntityId'
      */
-    readonly entryId: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,27 +90,39 @@ export namespace SocialPostRecord {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Platform'
      */
     readonly platform: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PostId'
+     *   display name: 'PostContent'
      */
-    readonly postId: $PropType['string'];
+    readonly postContent: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublishedAt'
+     *   display name: 'PostedAt'
      */
-    readonly publishedAt: $PropType['timestamp'] | undefined;
+    readonly postedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelatedEntryId'
+     *   display name: 'PostState'
      */
-    readonly relatedEntryId: $PropType['string'] | undefined;
+    readonly postState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,16 +156,16 @@ export interface SocialPostRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SocialPostRecord';
-  primaryKeyApiName: 'postId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SocialPostRecord.ObjectSet;
     props: SocialPostRecord.Props;
     linksType: SocialPostRecord.Links;
     strictProps: SocialPostRecord.StrictProps;
-    requiredProps: 'postId';
+    requiredProps: 'entityId';
     apiName: 'SocialPostRecord';
-    description: 'A record of social media posts tracked by the meibo system, managed through a state machine for lifecycle transitions.';
+    description: 'A record of social media posts related to impersonation claims, used to track public warnings and cross-reference with verification windows.';
     displayName: 'Social Post Record';
     icon: {
       type: 'blueprint';
@@ -153,24 +174,30 @@ export interface SocialPostRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referencedEntry: $ObjectMetadata.Link<InstitutionRegistryEntry, false>;
+      matchedWindow: $ObjectMetadata.Link<VerificationWindow, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'postId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ContentHash'
+       *   display name: 'CanonicalTargetId'
        */
-      contentHash: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClaimCategory'
+       */
+      claimCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,9 +207,9 @@ export interface SocialPostRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurrentState'
+       *   display name: 'CrossReferenced'
        */
-      currentState: $PropertyDef<'string', 'nullable', 'single'>;
+      crossReferenced: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,9 +219,9 @@ export interface SocialPostRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
+       *   display name: 'EntityId'
        */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +237,39 @@ export interface SocialPostRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Platform'
        */
       platform: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PostId'
+       *   display name: 'PostContent'
        */
-      postId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      postContent: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublishedAt'
+       *   display name: 'PostedAt'
        */
-      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      postedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelatedEntryId'
+       *   display name: 'PostState'
        */
-      relatedEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      postState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,7 +285,7 @@ export interface SocialPostRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.SocialPostRecord';
     status: 'ACTIVE';
-    titleProperty: 'postId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -256,7 +295,7 @@ export const SocialPostRecord = {
   type: 'object',
   apiName: 'SocialPostRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'postId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SocialPostRecord',

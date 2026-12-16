@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace verifyInstitutionEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,8 +29,8 @@ export namespace verifyInstitutionEntry {
       nullable: false;
       type: 'boolean';
     };
-    entryId: {
-      displayName: 'EntryId';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,20 +65,26 @@ export namespace verifyInstitutionEntry {
       nullable: false;
       type: 'string';
     };
-    jurisdictionId: {
-      displayName: 'JurisdictionId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     lastVerifiedAt: {
       displayName: 'LastVerifiedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    officialUrl: {
-      displayName: 'OfficialUrl';
+    officialWindowUrl: {
+      displayName: 'OfficialWindowUrl';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -93,19 +105,21 @@ export namespace verifyInstitutionEntry {
       displayName: 'VerificationStatus';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
   };
 
   /**
-   * Performs a live web fetch against the entry's officialUrl to confirm the institution portal is reachable and sets verificationStatus and lastVerifiedAt accordingly.
+   * Performs a live URL existence check against the official window URL, updating verification status and lastVerifiedAt timestamp, and computing the validation digest.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entryId: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -117,23 +131,25 @@ export namespace verifyInstitutionEntry {
 
     readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly jurisdictionId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly lastVerifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly officialUrl?: ActionParam.PrimitiveType<'string'> | null;
+    readonly officialWindowUrl?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verificationStatus?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly verificationStatus?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Performs a live web fetch against the entry's officialUrl to confirm the institution portal is reachable and sets verificationStatus and lastVerifiedAt accordingly.
+     * Performs a live URL existence check against the official window URL, updating verification status and lastVerifiedAt timestamp, and computing the validation digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyInstitutionEntry.Params,
@@ -148,31 +164,33 @@ export namespace verifyInstitutionEntry {
 }
 
 /**
- * Performs a live web fetch against the entry's officialUrl to confirm the institution portal is reachable and sets verificationStatus and lastVerifiedAt accordingly.
+ * Performs a live URL existence check against the official window URL, updating verification status and lastVerifiedAt timestamp, and computing the validation digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entryId
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} institutionName
  * @param {ActionParam.PrimitiveType<"string">} institutionType
  * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
- * @param {ActionParam.PrimitiveType<"string">} [jurisdictionId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [lastVerifiedAt]
- * @param {ActionParam.PrimitiveType<"string">} [officialUrl]
+ * @param {ActionParam.PrimitiveType<"string">} [officialWindowUrl]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} [verificationStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [verificationStatus]
  */
 export interface verifyInstitutionEntry extends ActionDefinition<verifyInstitutionEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyInstitutionEntry';
-    description: "Performs a live web fetch against the entry's officialUrl to confirm the institution portal is reachable and sets verificationStatus and lastVerifiedAt accordingly.";
+    description: 'Performs a live URL existence check against the official window URL, updating verification status and lastVerifiedAt timestamp, and computing the validation digest.';
     displayName: 'Verify Institution Entry';
     modifiedEntities: {
       InstitutionRegistryEntry: {

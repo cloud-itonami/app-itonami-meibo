@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JurisdictionProfile } from './JurisdictionProfile.js';
+import type { SocialPostRecord } from './SocialPostRecord.js';
+import type { InstitutionRegistryEntry } from './InstitutionRegistryEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,26 +18,35 @@ import type {
 
 export namespace VerificationWindow {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'claimCategory'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublishedByInstitution'
+    | 'isActive'
     | 'jurisdictionCode'
-    | 'jurisdictionId'
+    | 'ontologyVerificationState'
     | 'publishedNumber'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationStatus'
-    | 'windowDescription'
-    | 'windowId';
+    | 'verificationVerdict'
+    | 'windowDescription';
 
   export interface Links {
-    readonly jurisdiction: $SingleLinkAccessor<JurisdictionProfile>;
+    readonly referencedEntries: InstitutionRegistryEntry.ObjectSet;
+    readonly relatedPosts: SocialPostRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,6 +68,12 @@ export namespace VerificationWindow {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -70,9 +86,9 @@ export namespace VerificationWindow {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublishedByInstitution'
+     *   display name: 'IsActive'
      */
-    readonly isPublishedByInstitution: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,15 +98,21 @@ export namespace VerificationWindow {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jurisdictionId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PublishedNumber'
      */
     readonly publishedNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -106,21 +128,15 @@ export namespace VerificationWindow {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationStatus'
+     *   display name: 'VerificationVerdict'
      */
-    readonly verificationStatus: $PropType['boolean'] | undefined;
+    readonly verificationVerdict: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'WindowDescription'
      */
     readonly windowDescription: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WindowId'
-     */
-    readonly windowId: $PropType['string'];
   }
   export type StrictProps = Props;
 
@@ -142,16 +158,16 @@ export interface VerificationWindow extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'VerificationWindow';
-  primaryKeyApiName: 'windowId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: VerificationWindow.ObjectSet;
     props: VerificationWindow.Props;
     linksType: VerificationWindow.Links;
     strictProps: VerificationWindow.StrictProps;
-    requiredProps: 'windowId';
+    requiredProps: 'entityId';
     apiName: 'VerificationWindow';
-    description: 'A published official contact window that an institution itself has publicly declared, used to verify impersonation calls or messages.';
+    description: "A published official contact window for a specific claim category, used to verify impersonation calls by directing callers to the institution's own published channels.";
     displayName: 'Verification Window';
     icon: {
       type: 'blueprint';
@@ -160,18 +176,25 @@ export interface VerificationWindow extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      jurisdiction: $ObjectMetadata.Link<JurisdictionProfile, false>;
+      referencedEntries: $ObjectMetadata.Link<InstitutionRegistryEntry, true>;
+      relatedPosts: $ObjectMetadata.Link<SocialPostRecord, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'windowId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,6 +216,12 @@ export interface VerificationWindow extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -205,9 +234,9 @@ export interface VerificationWindow extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublishedByInstitution'
+       *   display name: 'IsActive'
        */
-      isPublishedByInstitution: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,15 +246,21 @@ export interface VerificationWindow extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'OntologyVerificationState'
        */
-      jurisdictionId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PublishedNumber'
        */
       publishedNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -241,25 +276,19 @@ export interface VerificationWindow extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationStatus'
+       *   display name: 'VerificationVerdict'
        */
-      verificationStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      verificationVerdict: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'WindowDescription'
        */
       windowDescription: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WindowId'
-       */
-      windowId: $PropertyDef<'string', 'non-nullable', 'single'>;
     };
     rid: 'ri.VerificationWindow';
     status: 'ACTIVE';
-    titleProperty: 'windowId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -269,7 +298,7 @@ export const VerificationWindow = {
   type: 'object',
   apiName: 'VerificationWindow',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'windowId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.VerificationWindow',
