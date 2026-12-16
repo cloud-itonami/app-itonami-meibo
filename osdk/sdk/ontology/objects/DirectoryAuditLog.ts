@@ -17,17 +17,19 @@ import type {
 
 export namespace DirectoryAuditLog {
   export type PropertyKeys =
-    | 'actionType'
-    | 'auditId'
+    | 'auditAction'
+    | 'auditResult'
+    | 'auditTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'digestMatch'
     | 'egressPermitted'
-    | 'entryId'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isG1Compliant'
-    | 'newValue'
-    | 'occurredAt'
-    | 'previousValue'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'responseStatusCode'
     | 'targetEntryId'
     | 'updatedAt'
     | 'validationDigest';
@@ -40,15 +42,27 @@ export namespace DirectoryAuditLog {
     /**
      *   property status: active
      *
-     *   display name: 'ActionType'
+     *   display name: 'AuditAction'
      */
-    readonly actionType: $PropType['string'] | undefined;
+    readonly auditAction: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AuditId'
+     *   display name: 'AuditResult'
      */
-    readonly auditId: $PropType['string'];
+    readonly auditResult: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AuditTimestamp'
+     */
+    readonly auditTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +72,21 @@ export namespace DirectoryAuditLog {
     /**
      *   property status: active
      *
+     *   display name: 'DigestMatch'
+     */
+    readonly digestMatch: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
+     *   display name: 'EntityId'
      */
-    readonly entryId: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -82,27 +102,21 @@ export namespace DirectoryAuditLog {
     /**
      *   property status: active
      *
-     *   display name: 'IsG1Compliant'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isG1Compliant: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NewValue'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly newValue: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OccurredAt'
+     *   display name: 'ResponseStatusCode'
      */
-    readonly occurredAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PreviousValue'
-     */
-    readonly previousValue: $PropType['string'] | undefined;
+    readonly responseStatusCode: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -142,16 +156,16 @@ export interface DirectoryAuditLog extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DirectoryAuditLog';
-  primaryKeyApiName: 'auditId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DirectoryAuditLog.ObjectSet;
     props: DirectoryAuditLog.Props;
     linksType: DirectoryAuditLog.Links;
     strictProps: DirectoryAuditLog.StrictProps;
-    requiredProps: 'auditId';
+    requiredProps: 'entityId';
     apiName: 'DirectoryAuditLog';
-    description: 'An immutable audit trail recording verification checks, URL changes, and data modifications to the legal directory.';
+    description: 'An immutable audit record of directory verification operations, tracking URL existence checks and verification outcomes.';
     displayName: 'Directory Audit Log';
     icon: {
       type: 'blueprint';
@@ -160,30 +174,42 @@ export interface DirectoryAuditLog extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       auditedEntry: $ObjectMetadata.Link<InstitutionRegistryEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'auditId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActionType'
+       *   display name: 'AuditAction'
        */
-      actionType: $PropertyDef<'string', 'nullable', 'single'>;
+      auditAction: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AuditId'
+       *   display name: 'AuditResult'
        */
-      auditId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      auditResult: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AuditTimestamp'
+       */
+      auditTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +219,21 @@ export interface DirectoryAuditLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DigestMatch'
+       */
+      digestMatch: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
+       *   display name: 'EntityId'
        */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,27 +249,21 @@ export interface DirectoryAuditLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsG1Compliant'
+       *   display name: 'OntologyVerificationState'
        */
-      isG1Compliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NewValue'
+       *   display name: 'RepositoryAnchorId'
        */
-      newValue: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OccurredAt'
+       *   display name: 'ResponseStatusCode'
        */
-      occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PreviousValue'
-       */
-      previousValue: $PropertyDef<'string', 'nullable', 'single'>;
+      responseStatusCode: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -259,7 +285,7 @@ export interface DirectoryAuditLog extends $ObjectTypeDefinition {
     };
     rid: 'ri.DirectoryAuditLog';
     status: 'ACTIVE';
-    titleProperty: 'auditId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -269,7 +295,7 @@ export const DirectoryAuditLog = {
   type: 'object',
   apiName: 'DirectoryAuditLog',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'auditId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DirectoryAuditLog',

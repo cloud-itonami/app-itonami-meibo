@@ -2,8 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { JurisdictionProfile } from './JurisdictionProfile.js';
-import type { SocialPostRecord } from './SocialPostRecord.js';
 import type { DirectoryAuditLog } from './DirectoryAuditLog.js';
+import type { VerificationWindow } from './VerificationWindow.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,28 +21,38 @@ import type {
 
 export namespace InstitutionRegistryEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entryId'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'institutionName'
     | 'institutionType'
     | 'jurisdictionCode'
-    | 'jurisdictionId'
     | 'lastVerifiedAt'
-    | 'officialUrl'
+    | 'officialWindowUrl'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'verificationStatus';
 
   export interface Links {
-    readonly auditEntries: DirectoryAuditLog.ObjectSet;
+    readonly auditLogs: DirectoryAuditLog.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly jurisdiction: $SingleLinkAccessor<JurisdictionProfile>;
-    readonly referencingPosts: SocialPostRecord.ObjectSet;
+    readonly referencingWindow: $SingleLinkAccessor<VerificationWindow>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +68,9 @@ export namespace InstitutionRegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
+     *   display name: 'EntityId'
      */
-    readonly entryId: $PropType['string'];
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -92,21 +104,27 @@ export namespace InstitutionRegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionId'
-     */
-    readonly jurisdictionId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LastVerifiedAt'
      */
     readonly lastVerifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OfficialUrl'
+     *   display name: 'OfficialWindowUrl'
      */
-    readonly officialUrl: $PropType['string'] | undefined;
+    readonly officialWindowUrl: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,7 +142,7 @@ export namespace InstitutionRegistryEntry {
      *
      *   display name: 'VerificationStatus'
      */
-    readonly verificationStatus: $PropType['boolean'] | undefined;
+    readonly verificationStatus: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,16 +164,16 @@ export interface InstitutionRegistryEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'InstitutionRegistryEntry';
-  primaryKeyApiName: 'entryId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: InstitutionRegistryEntry.ObjectSet;
     props: InstitutionRegistryEntry.Props;
     linksType: InstitutionRegistryEntry.Links;
     strictProps: InstitutionRegistryEntry.StrictProps;
-    requiredProps: 'entryId';
+    requiredProps: 'entityId';
     apiName: 'InstitutionRegistryEntry';
-    description: 'A verified institution-level entry in the legal directory, linking to official contact windows for bar associations, courts, and judicial/administrative scrivener associations.';
+    description: 'A verified institution-level entry in the legal directory, linking to official public windows of bar associations, courts, or judicial scrivener associations across 10 jurisdiction';
     displayName: 'Institution Registry Entry';
     icon: {
       type: 'blueprint';
@@ -164,20 +182,28 @@ export interface InstitutionRegistryEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntries: $ObjectMetadata.Link<DirectoryAuditLog, true>;
+      auditLogs: $ObjectMetadata.Link<DirectoryAuditLog, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       jurisdiction: $ObjectMetadata.Link<JurisdictionProfile, false>;
-      referencingPosts: $ObjectMetadata.Link<SocialPostRecord, true>;
+      referencingWindow: $ObjectMetadata.Link<VerificationWindow, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entryId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +219,9 @@ export interface InstitutionRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
+       *   display name: 'EntityId'
        */
-      entryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,21 +255,27 @@ export interface InstitutionRegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionId'
-       */
-      jurisdictionId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LastVerifiedAt'
        */
       lastVerifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OfficialUrl'
+       *   display name: 'OfficialWindowUrl'
        */
-      officialUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      officialWindowUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -261,11 +293,11 @@ export interface InstitutionRegistryEntry extends $ObjectTypeDefinition {
        *
        *   display name: 'VerificationStatus'
        */
-      verificationStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
+      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.InstitutionRegistryEntry';
     status: 'ACTIVE';
-    titleProperty: 'entryId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -275,7 +307,7 @@ export const InstitutionRegistryEntry = {
   type: 'object',
   apiName: 'InstitutionRegistryEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entryId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.InstitutionRegistryEntry',

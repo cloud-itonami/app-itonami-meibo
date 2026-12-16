@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { InstitutionRegistryEntry } from './InstitutionRegistryEntry.js';
-import type { VerificationWindow } from './VerificationWindow.js';
 import type { CoverageReport } from './CoverageReport.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,27 +18,41 @@ import type {
 
 export namespace JurisdictionProfile {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'coverageRatio'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'entryCount'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'jurisdictionId'
+    | 'jurisdictionCode'
     | 'jurisdictionName'
-    | 'nativeName'
-    | 'reportId'
+    | 'legalSystemType'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'windowCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly coveringReport: $SingleLinkAccessor<CoverageReport>;
     readonly entries: InstitutionRegistryEntry.ObjectSet;
-    readonly windows: VerificationWindow.ObjectSet;
+    readonly sourceReport: $SingleLinkAccessor<CoverageReport>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageRatio'
+     */
+    readonly coverageRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -52,6 +65,12 @@ export namespace JurisdictionProfile {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -79,9 +98,9 @@ export namespace JurisdictionProfile {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionId'
+     *   display name: 'JurisdictionCode'
      */
-    readonly jurisdictionId: $PropType['string'];
+    readonly jurisdictionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,15 +110,21 @@ export namespace JurisdictionProfile {
     /**
      *   property status: active
      *
-     *   display name: 'NativeName'
+     *   display name: 'LegalSystemType'
      */
-    readonly nativeName: $PropType['string'] | undefined;
+    readonly legalSystemType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reportId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,12 +137,6 @@ export namespace JurisdictionProfile {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WindowCount'
-     */
-    readonly windowCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,16 +158,16 @@ export interface JurisdictionProfile extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'JurisdictionProfile';
-  primaryKeyApiName: 'jurisdictionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: JurisdictionProfile.ObjectSet;
     props: JurisdictionProfile.Props;
     linksType: JurisdictionProfile.Links;
     strictProps: JurisdictionProfile.StrictProps;
-    requiredProps: 'jurisdictionId';
+    requiredProps: 'entityId';
     apiName: 'JurisdictionProfile';
-    description: 'A jurisdiction record that groups institution entries and verification windows under a single legal or governmental authority.';
+    description: 'A profile record for one of the 10 supported jurisdictions, containing metadata about legal system characteristics and directory coverage.';
     displayName: 'Jurisdiction Profile';
     icon: {
       type: 'blueprint';
@@ -157,20 +176,31 @@ export interface JurisdictionProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveringReport: $ObjectMetadata.Link<CoverageReport, false>;
       entries: $ObjectMetadata.Link<InstitutionRegistryEntry, true>;
-      windows: $ObjectMetadata.Link<VerificationWindow, true>;
+      sourceReport: $ObjectMetadata.Link<CoverageReport, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'jurisdictionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageRatio'
+       */
+      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,6 +213,12 @@ export interface JurisdictionProfile extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,9 +246,9 @@ export interface JurisdictionProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionId'
+       *   display name: 'JurisdictionCode'
        */
-      jurisdictionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +258,21 @@ export interface JurisdictionProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NativeName'
+       *   display name: 'LegalSystemType'
        */
-      nativeName: $PropertyDef<'string', 'nullable', 'single'>;
+      legalSystemType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportId'
+       *   display name: 'OntologyVerificationState'
        */
-      reportId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,16 +285,10 @@ export interface JurisdictionProfile extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WindowCount'
-       */
-      windowCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.JurisdictionProfile';
     status: 'ACTIVE';
-    titleProperty: 'jurisdictionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -262,7 +298,7 @@ export const JurisdictionProfile = {
   type: 'object',
   apiName: 'JurisdictionProfile',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'jurisdictionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.JurisdictionProfile',

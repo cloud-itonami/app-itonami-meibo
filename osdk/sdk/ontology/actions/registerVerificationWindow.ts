@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerVerificationWindow {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     claimCategory: {
       displayName: 'ClaimCategory';
       multiplicity: false;
@@ -29,6 +35,12 @@ export namespace registerVerificationWindow {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,8 +53,8 @@ export namespace registerVerificationWindow {
       nullable: false;
       type: 'string';
     };
-    isPublishedByInstitution: {
-      displayName: 'IsPublishedByInstitution';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -53,8 +65,8 @@ export namespace registerVerificationWindow {
       nullable: false;
       type: 'string';
     };
-    jurisdictionId: {
-      displayName: 'JurisdictionId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -63,6 +75,12 @@ export namespace registerVerificationWindow {
       displayName: 'PublishedNumber';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -77,11 +95,11 @@ export namespace registerVerificationWindow {
       nullable: false;
       type: 'string';
     };
-    verificationStatus: {
-      displayName: 'VerificationStatus';
+    verificationVerdict: {
+      displayName: 'VerificationVerdict';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     windowDescription: {
       displayName: 'WindowDescription';
@@ -89,51 +107,49 @@ export namespace registerVerificationWindow {
       nullable: true;
       type: 'string';
     };
-    windowId: {
-      displayName: 'WindowId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Creates a new verification window record for a given claim category and jurisdiction, requiring confirmation that the published number originates from the institution itself.
+   * Creates or updates a verification window entry with published contact information for a specific claim category, validating the URL existence before activation.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly claimCategory: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublishedByInstitution?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly jurisdictionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly publishedNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly verificationStatus?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly verificationVerdict?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly windowDescription?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly windowId: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new verification window record for a given claim category and jurisdiction, requiring confirmation that the published number originates from the institution itself.
+     * Creates or updates a verification window entry with published contact information for a specific claim category, validating the URL existence before activation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerVerificationWindow.Params,
@@ -148,31 +164,33 @@ export namespace registerVerificationWindow {
 }
 
 /**
- * Creates a new verification window record for a given claim category and jurisdiction, requiring confirmation that the published number originates from the institution itself.
+ * Creates or updates a verification window entry with published contact information for a specific claim category, validating the URL existence before activation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} claimCategory
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublishedByInstitution]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
- * @param {ActionParam.PrimitiveType<"string">} [jurisdictionId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} publishedNumber
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} [verificationStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [verificationVerdict]
  * @param {ActionParam.PrimitiveType<"string">} [windowDescription]
- * @param {ActionParam.PrimitiveType<"string">} windowId
  */
 export interface registerVerificationWindow extends ActionDefinition<registerVerificationWindow.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerVerificationWindow';
-    description: 'Creates a new verification window record for a given claim category and jurisdiction, requiring confirmation that the published number originates from the institution itself.';
+    description: 'Creates or updates a verification window entry with published contact information for a specific claim category, validating the URL existence before activation.';
     displayName: 'Register Verification Window';
     modifiedEntities: {
       VerificationWindow: {
